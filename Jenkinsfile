@@ -1,5 +1,5 @@
-def recentLTS = "2.346.3"
+def recentLTS = "2.452.4"
 def configurations = [
-        [platform: "linux", jdk: "11", jenkins: recentLTS],
+        [platform: "linux", jdk: "17", jenkins: recentLTS],
 ]
 buildPlugin(configurations: configurations)

@@ -29,6 +29,7 @@ Secrets created in GCP Secret Manager must have the label with key `jenkins-cred
 * username-password
 * ssh-user-private-key
 * certificate
+* aws (needs the [AWS Credentials](https://plugins.jenkins.io/aws-credentials/) plugin)
 
 ### Scope
 
@@ -274,6 +275,32 @@ node {
         )
     ]) {
         echo 'My keystore: $KEYSTORE_VARIABLE'
+    }
+}
+```
+
+### AWS access key
+
+Set the label `jenkins-credentials-type=aws` to use the credential type. The value is JSON with the access key:
+
+```json
+{"AccessKeyId": "AKIDEXAMPLE", "SecretAccessKey": "s3cr3t"}
+```
+
+```shell script
+gcloud secrets create aws-key \
+  --data-file=key.json \
+  --labels=jenkins-credentials-type=aws \
+  --replication-policy=automatic \
+  --project=my-project
+```
+
+Scripted pipeline:
+
+```
+node {
+    withCredentials([aws(credentialsId: 'aws-key')]) {
+        sh 'aws sts get-caller-identity'
     }
 }
 ```
