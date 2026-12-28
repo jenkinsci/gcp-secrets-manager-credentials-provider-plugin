@@ -1,6 +1,7 @@
 package io.jenkins.plugins.credentials.gcp.secretsmanager;
 
 import com.cloudbees.jenkins.plugins.sshcredentials.SSHUserPrivateKey;
+import com.cloudbees.plugins.credentials.CredentialsScope;
 import com.cloudbees.plugins.credentials.impl.BaseStandardCredentials;
 import edu.umd.cs.findbugs.annotations.NonNull;
 import hudson.Extension;
@@ -18,8 +19,12 @@ public class GcpSshUserPrivateKey extends BaseStandardCredentials implements SSH
   private final String username;
 
   public GcpSshUserPrivateKey(
-      String id, String description, Supplier<Secret> privateKey, String username) {
-    super(id, description);
+      CredentialsScope scope,
+      String id,
+      String description,
+      Supplier<Secret> privateKey,
+      String username) {
+    super(scope, id, description);
     this.privateKey = privateKey;
     this.username = username;
   }

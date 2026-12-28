@@ -4,6 +4,7 @@ import com.cloudbees.plugins.credentials.impl.BaseStandardCredentials;
 import io.jenkins.plugins.credentials.gcp.secretsmanager.CredentialsFactory.SecretSupplier;
 import io.jenkins.plugins.credentials.gcp.secretsmanager.GcpCredentialsConverter;
 import io.jenkins.plugins.credentials.gcp.secretsmanager.GcpStringCredentials;
+import io.jenkins.plugins.credentials.gcp.secretsmanager.Labels;
 import io.jenkins.plugins.credentials.gcp.secretsmanager.SecretGetter;
 import io.jenkins.plugins.credentials.gcp.secretsmanager.Type;
 import java.util.Map;
@@ -20,6 +21,7 @@ public class GcpStringCredentialsConverter extends GcpCredentialsConverter {
   @Override
   public BaseStandardCredentials resolve(
       String name, String description, Map<String, String> labels, SecretGetter secretGetter) {
-    return new GcpStringCredentials(name, description, new SecretSupplier(name, secretGetter));
+    return new GcpStringCredentials(
+        Labels.getScope(labels), name, description, new SecretSupplier(name, secretGetter));
   }
 }

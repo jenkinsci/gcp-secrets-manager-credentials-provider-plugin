@@ -5,6 +5,7 @@ import hudson.Extension;
 import io.jenkins.plugins.credentials.gcp.secretsmanager.CredentialsFactory.SecretBytesSupplier;
 import io.jenkins.plugins.credentials.gcp.secretsmanager.GcpCertificateCredentials;
 import io.jenkins.plugins.credentials.gcp.secretsmanager.GcpCredentialsConverter;
+import io.jenkins.plugins.credentials.gcp.secretsmanager.Labels;
 import io.jenkins.plugins.credentials.gcp.secretsmanager.SecretGetter;
 import io.jenkins.plugins.credentials.gcp.secretsmanager.Type;
 import java.util.Map;
@@ -21,6 +22,6 @@ public class GcpCertificateCredentialsConverter extends GcpCredentialsConverter 
   public BaseStandardCredentials resolve(
       String name, String description, Map<String, String> labels, SecretGetter secretGetter) {
     return new GcpCertificateCredentials(
-        name, description, new SecretBytesSupplier(name, secretGetter));
+        Labels.getScope(labels), name, description, new SecretBytesSupplier(name, secretGetter));
   }
 }

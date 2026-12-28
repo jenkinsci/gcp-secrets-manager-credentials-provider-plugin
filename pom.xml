@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.jenkins-ci.plugins</groupId>
         <artifactId>plugin</artifactId>
-        <version>4.48</version>
+        <version>4.88</version>
         <relativePath />
     </parent>
 
@@ -47,8 +47,8 @@
     </scm>
 
     <properties>
-        <jenkins.version>2.346.3</jenkins.version>
-        <java.level>11</java.level>
+        <jenkins.baseline>2.452</jenkins.baseline>
+        <jenkins.version>${jenkins.baseline}.4</jenkins.version>
         <spotless.version>2.27.1</spotless.version>
     </properties>
 
@@ -56,8 +56,8 @@
         <dependencies>
             <dependency>
                 <groupId>io.jenkins.tools.bom</groupId>
-                <artifactId>bom-2.346.x</artifactId>
-                <version>1607.va_c1576527071</version>
+                <artifactId>bom-${jenkins.baseline}.x</artifactId>
+                <version>3761.vd922730f0fd2</version>
                 <scope>import</scope>
                 <type>pom</type>
             </dependency>
@@ -91,8 +91,14 @@
         </dependency>
         <dependency>
             <groupId>org.jenkins-ci.plugins</groupId>
+            <artifactId>aws-credentials</artifactId>
+            <!-- The first version with the interface for AWS SDK v2 -->
+            <version>238.v8fb_588a_2b_e67</version>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.jenkins-ci.plugins</groupId>
             <artifactId>variant</artifactId>
-            <version>1.1</version>
         </dependency>
         <dependency>
             <groupId>com.google.cloud</groupId>

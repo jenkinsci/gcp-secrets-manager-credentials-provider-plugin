@@ -29,6 +29,16 @@ Secrets created in GCP Secret Manager must have the label with key `jenkins-cred
 * username-password
 * ssh-user-private-key
 * certificate
+* aws (needs the [AWS Credentials](https://plugins.jenkins.io/aws-credentials/) plugin)
+
+### Scope
+
+By default every job can use every credential. To keep a credential for Jenkins itself, for example an SSH key that is
+only used to connect to agents, add the label `jenkins-credentials-scope=system`. Jobs can't look it up, the same as a
+credential with the System scope in the built-in store. The other value is `global`, which is the same as no label. A
+secret with any other value is skipped, with a warning in the log.
+
+Versions of this plugin without this feature ignore the label. After a downgrade, every job can use the credential.
 
 ### IAM
 
@@ -265,6 +275,32 @@ node {
         )
     ]) {
         echo 'My keystore: $KEYSTORE_VARIABLE'
+    }
+}
+```
+
+### AWS access key
+
+Set the label `jenkins-credentials-type=aws` to use the credential type. The value is JSON with the access key:
+
+```json
+{"AccessKeyId": "AKIDEXAMPLE", "SecretAccessKey": "s3cr3t"}
+```
+
+```shell script
+gcloud secrets create aws-key \
+  --data-file=key.json \
+  --labels=jenkins-credentials-type=aws \
+  --replication-policy=automatic \
+  --project=my-project
+```
+
+Scripted pipeline:
+
+```
+node {
+    withCredentials([aws(credentialsId: 'aws-key')]) {
+        sh 'aws sts get-caller-identity'
     }
 }
 ```
