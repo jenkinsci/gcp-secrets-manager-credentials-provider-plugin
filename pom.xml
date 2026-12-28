@@ -95,6 +95,32 @@
             <version>1.1</version>
         </dependency>
         <dependency>
+            <groupId>org.jenkins-ci.plugins</groupId>
+            <artifactId>oracle-cloud-infrastructure-compute</artifactId>
+            <!-- The credential interface is the same up to the current version, which needs a much newer Jenkins -->
+            <version>1.0.17</version>
+            <optional>true</optional>
+            <exclusions>
+                <!-- Without this, Guava is left out of this plugin, because the optional plugin has it -->
+                <exclusion>
+                    <groupId>com.google.guava</groupId>
+                    <artifactId>guava</artifactId>
+                </exclusion>
+                <!-- Replaces the newer version that Jenkins needs in the tests -->
+                <exclusion>
+                    <groupId>jakarta.annotation</groupId>
+                    <artifactId>jakarta.annotation-api</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <!-- Needed to load oracle-cloud-infrastructure-compute in the tests -->
+            <groupId>io.jenkins.plugins</groupId>
+            <artifactId>jaxb</artifactId>
+            <version>2.3.6-1</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>com.google.cloud</groupId>
             <artifactId>google-cloud-secretmanager</artifactId>
             <exclusions>
