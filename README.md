@@ -29,6 +29,16 @@ Secrets created in GCP Secret Manager must have the label with key `jenkins-cred
 * username-password
 * ssh-user-private-key
 * certificate
+* oci (needs the [Oracle Cloud Infrastructure Compute](https://plugins.jenkins.io/oracle-cloud-infrastructure-compute/) plugin)
+
+### Scope
+
+By default every job can use every credential. To keep a credential for Jenkins itself, for example an SSH key that is
+only used to connect to agents, add the label `jenkins-credentials-scope=system`. Jobs can't look it up, the same as a
+credential with the System scope in the built-in store. The other value is `global`, which is the same as no label. A
+secret with any other value is skipped, with a warning in the log.
+
+Versions of this plugin without this feature ignore the label. After a downgrade, every job can use the credential.
 
 ### IAM
 
@@ -268,6 +278,27 @@ node {
     }
 }
 ```
+
+### Oracle Cloud Infrastructure API key
+
+Set the label `jenkins-credentials-type=oci` to use the credential type. The value is JSON, with the field names of the
+OCI configuration file. `key_content` is the private key in PEM format. If the key has a passphrase, add `pass_phrase`.
+
+```shell script
+jq -n --rawfile key oci_api_key.pem '{
+    tenancy: "ocid1.tenancy.oc1..example",
+    user: "ocid1.user.oc1..example",
+    fingerprint: "aa:bb:cc:...",
+    region: "us-ashburn-1",
+    key_content: $key
+  }' | gcloud secrets create oci-key \
+  --data-file=- \
+  --labels=jenkins-credentials-type=oci,jenkins-credentials-scope=system \
+  --replication-policy=automatic \
+  --project=my-project
+```
+
+The region is part of the credential, so each region needs its own secret. The value is kept in memory for one minute.
 
 ## Limitations
 

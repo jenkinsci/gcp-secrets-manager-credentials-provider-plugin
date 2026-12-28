@@ -24,6 +24,10 @@ public class GcpUsernamePasswordCredentialsConverter extends GcpCredentialsConve
     final String username = labels.getOrDefault(Labels.USERNAME, "");
 
     return new GcpUsernamePasswordCredentials(
-        name, description, new SecretSupplier(name, secretGetter), username);
+        Labels.getScope(labels),
+        name,
+        description,
+        new SecretSupplier(name, secretGetter),
+        username);
   }
 }

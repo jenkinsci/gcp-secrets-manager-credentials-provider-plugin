@@ -1,5 +1,6 @@
 package io.jenkins.plugins.credentials.gcp.secretsmanager;
 
+import com.cloudbees.plugins.credentials.CredentialsScope;
 import com.cloudbees.plugins.credentials.impl.BaseStandardCredentials;
 import hudson.Extension;
 import hudson.util.Secret;
@@ -12,8 +13,9 @@ public class GcpStringCredentials extends BaseStandardCredentials implements Str
 
   private final Supplier<Secret> valueSupplier;
 
-  public GcpStringCredentials(String id, String description, Supplier<Secret> valueSupplier) {
-    super(id, description);
+  public GcpStringCredentials(
+      CredentialsScope scope, String id, String description, Supplier<Secret> valueSupplier) {
+    super(scope, id, description);
     this.valueSupplier = valueSupplier;
   }
 

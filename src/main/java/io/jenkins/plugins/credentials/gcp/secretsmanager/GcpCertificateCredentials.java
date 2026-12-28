@@ -1,5 +1,6 @@
 package io.jenkins.plugins.credentials.gcp.secretsmanager;
 
+import com.cloudbees.plugins.credentials.CredentialsScope;
 import com.cloudbees.plugins.credentials.CredentialsUnavailableException;
 import com.cloudbees.plugins.credentials.SecretBytes;
 import com.cloudbees.plugins.credentials.common.CertificateCredentials;
@@ -26,8 +27,9 @@ public class GcpCertificateCredentials extends BaseStandardCredentials
 
   private final Supplier<SecretBytes> keyStore;
 
-  public GcpCertificateCredentials(String id, String description, Supplier<SecretBytes> keyStore) {
-    super(id, description);
+  public GcpCertificateCredentials(
+      CredentialsScope scope, String id, String description, Supplier<SecretBytes> keyStore) {
+    super(scope, id, description);
     this.keyStore = keyStore;
   }
 
