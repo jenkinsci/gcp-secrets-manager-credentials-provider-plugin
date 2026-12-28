@@ -24,6 +24,10 @@ public class GcpSshUserPrivateKeyConverter extends GcpCredentialsConverter {
     final String username = labels.getOrDefault(Labels.USERNAME, "");
 
     return new GcpSshUserPrivateKey(
-        name, description, new SecretSupplier(name, secretGetter), username);
+        Labels.getScope(labels),
+        name,
+        description,
+        new SecretSupplier(name, secretGetter),
+        username);
   }
 }

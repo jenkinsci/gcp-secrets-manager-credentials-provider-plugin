@@ -1,5 +1,6 @@
 package io.jenkins.plugins.credentials.gcp.secretsmanager;
 
+import com.cloudbees.plugins.credentials.CredentialsScope;
 import com.cloudbees.plugins.credentials.common.StandardUsernamePasswordCredentials;
 import com.cloudbees.plugins.credentials.impl.BaseStandardCredentials;
 import edu.umd.cs.findbugs.annotations.NonNull;
@@ -17,8 +18,12 @@ public class GcpUsernamePasswordCredentials extends BaseStandardCredentials
   private final String username;
 
   public GcpUsernamePasswordCredentials(
-      String id, String description, Supplier<Secret> password, String username) {
-    super(id, description);
+      CredentialsScope scope,
+      String id,
+      String description,
+      Supplier<Secret> password,
+      String username) {
+    super(scope, id, description);
     this.password = password;
     this.username = username;
   }
