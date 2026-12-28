@@ -30,6 +30,15 @@ Secrets created in GCP Secret Manager must have the label with key `jenkins-cred
 * ssh-user-private-key
 * certificate
 
+### Scope
+
+By default every job can use every credential. To keep a credential for Jenkins itself, for example an SSH key that is
+only used to connect to agents, add the label `jenkins-credentials-scope=system`. Jobs can't look it up, the same as a
+credential with the System scope in the built-in store. The other value is `global`, which is the same as no label. A
+secret with any other value is skipped, with a warning in the log.
+
+Versions of this plugin without this feature ignore the label. After a downgrade, every job can use the credential.
+
 ### IAM
 
 Give Jenkins read access to the Secrets Manager with an [Google Cloud IAM policy](https://cloud.google.com/iam/docs).

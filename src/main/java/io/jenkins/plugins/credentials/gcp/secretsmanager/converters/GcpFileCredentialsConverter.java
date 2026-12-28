@@ -29,6 +29,10 @@ public class GcpFileCredentialsConverter extends GcpCredentialsConverter {
     }
 
     return new GcpFileCredentials(
-        name, description, filename, new SecretBytesSupplier(name, secretGetter));
+        Labels.getScope(labels),
+        name,
+        description,
+        filename,
+        new SecretBytesSupplier(name, secretGetter));
   }
 }

@@ -1,5 +1,6 @@
 package io.jenkins.plugins.credentials.gcp.secretsmanager;
 
+import com.cloudbees.plugins.credentials.CredentialsScope;
 import com.cloudbees.plugins.credentials.SecretBytes;
 import com.cloudbees.plugins.credentials.impl.BaseStandardCredentials;
 import hudson.Extension;
@@ -17,8 +18,12 @@ public class GcpFileCredentials extends BaseStandardCredentials implements FileC
   private final Supplier<SecretBytes> content;
 
   public GcpFileCredentials(
-      String id, String description, String filename, Supplier<SecretBytes> content) {
-    super(id, description);
+      CredentialsScope scope,
+      String id,
+      String description,
+      String filename,
+      Supplier<SecretBytes> content) {
+    super(scope, id, description);
     this.filename = filename;
     this.content = content;
   }
